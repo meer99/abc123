@@ -1,0 +1,24 @@
+﻿{
+  "dev": {
+    "location": "australiaeast",
+    "resourceGroup": "rg-ae-bcrev-dev",
+    "vnetname": "vnet-ae-internal-test",
+    "subnetName": "snet-ae-bcrev-dev",
+    "peSubnetName": "snet-ae-bcrev-pe-dev",
+    "vnetResourceGroup": "rg-ae-net-test",
+    "dnsZoneResourceGroup": "rg-ae-dnszones-mgmt",
+    "dnsZoneSubscription": "ff34e9ad-36c8-46fa-b663-22eeca336377",
+    "acrName": "acraebcrev",
+    "acrSku": "Premium",
+    "acrPrivateEndpointName": "pe-acraebcrev-dev",
+    "managedIdentity": "mi-ae-bcrevdata",
+    "caeName": "cae-ae-bcrev",
+    "containerAppJobaccsync": "caj-ae-bcrevdata-accsync",
+    "containerAppJobsah": "caj-ae-bcrevproc-sah-cb",
+    "sqlServerName": "sql-ae-bcrevdata",
+    "sqlDataBaseName": "bc_cc_revenue_data",
+    "logAnalyticsName": "log-ae-bcrevdata",
+    "sqlServerPrivateEndPoint": "pe-sql-ae-bcrevdata-dev",
+    "sqlServerPENicName": "nic-pe-sql-ae-bcrevdata-dev"
+  }
+}

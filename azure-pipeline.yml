@@ -1,0 +1,75 @@
+﻿# Azure Pipeline - Bicep Infrastructure Deployment
+# Prerequisites:
+#   - Service connection: 'azure-service-connection'
+#   - Pipeline variables: sqlAdminLogin, sqlAdminPassword (secret)
+
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+parameters:
+  - name: environment
+    displayName: 'Target Environment'
+    type: string
+    default: 'dev'
+    values:
+      - dev
+
+variables:
+  azureServiceConnection: 'azure-service-connection'
+  resourceGroup: 'rg-ae-bcrev-${{ parameters.environment }}'
+  location: 'australiaeast'
+
+steps:
+  - checkout: self
+
+  # Step 1: Validate Bicep
+  - task: AzureCLI@2
+    displayName: 'Validate Bicep'
+    inputs:
+      azureSubscription: $(azureServiceConnection)
+      scriptType: 'bash'
+      scriptLocation: 'inlineScript'
+      inlineScript: |
+        az bicep build --file main.bicep
+        az deployment group validate \
+          --resource-group $(resourceGroup) \
+          --template-file main.bicep \
+          --parameters env=${{ parameters.environment }} \
+          --parameters sqlAdminLogin=$(sqlAdminLogin) \
+          --parameters sqlAdminPassword=$(sqlAdminPassword)
+
+  # Step 2: Preview changes
+  - task: AzureCLI@2
+    displayName: 'What-If Preview'
+    inputs:
+      azureSubscription: $(azureServiceConnection)
+      scriptType: 'bash'
+      scriptLocation: 'inlineScript'
+      inlineScript: |
+        az deployment group what-if \
+          --resource-group $(resourceGroup) \
+          --template-file main.bicep \
+          --parameters env=${{ parameters.environment }} \
+          --parameters sqlAdminLogin=$(sqlAdminLogin) \
+          --parameters sqlAdminPassword=$(sqlAdminPassword)
+
+  # Step 3: Deploy
+  - task: AzureCLI@2
+    displayName: 'Deploy Bicep'
+    inputs:
+      azureSubscription: $(azureServiceConnection)
+      scriptType: 'bash'
+      scriptLocation: 'inlineScript'
+      inlineScript: |
+        az deployment group create \
+          --name "deploy-ccss-$(Build.BuildNumber)" \
+          --resource-group $(resourceGroup) \
+          --template-file main.bicep \
+          --parameters env=${{ parameters.environment }} \
+          --parameters sqlAdminLogin=$(sqlAdminLogin) \
+          --parameters sqlAdminPassword=$(sqlAdminPassword)
