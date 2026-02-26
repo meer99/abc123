@@ -174,15 +174,7 @@ module sqlDatabase 'modules/sql_database.bicep' = {
     sqlServerName: params.sqlServerName
     sqlDataBaseName: params.sqlDataBaseName
     tagDetails: tags
-    maxSizeBytes: 5368709120              // 5 GB
-    requestedBackupStorageRedundancy: 'Local'
-    minCapacity: '0'
-    availabilityZone: 'NoPreference'
-    sqlDbSKU: {
-      name: 'S0'
-      tier: 'Standard'
-      capacity: 10
-    }
+    sqlDbSKU: params.sqlDbSKU
   }
 }
 
