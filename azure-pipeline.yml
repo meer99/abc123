@@ -1,4 +1,4 @@
-﻿# Bicep Deployment Pipeline - dev → sit → uat → prod
+# Bicep Deployment Pipeline - dev → sit → uat → prod
 # Pipeline variables needed: sqlAdminLogin, sqlAdminPassword (secret)
 
 trigger:
